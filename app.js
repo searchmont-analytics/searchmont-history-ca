@@ -118,7 +118,7 @@
     const b = list[at];
     reset();
     lbImg.src = b.dataset.full;
-    lbImg.alt = b.querySelector('img').alt;
+    lbImg.alt = (b.querySelector('img') || {}).alt || b.getAttribute('aria-label') || '';
     lbCap.textContent = b.dataset.caption || '';
     lbCount.textContent = `Photo ${at + 1} of ${list.length}`;
     lbFull.href = b.dataset.full;

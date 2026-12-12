@@ -147,6 +147,14 @@ def write(path, content):
 
 # ---------------- Home ----------------
 home = data['home']
+
+def hero_button(img, rel, label):
+    """Invisible button over a banner photo, so the whole photo opens in the zoomable viewer."""
+    cap = next((s['caption'] for t in TOPICS for p in t['pages'] for s in p['stories']
+                for m in s['media'] if m.get('src') == img), '')
+    return (f'<button class="photo hero-view" data-full="{rel}images/{img}" data-caption="{e(cap)}" '
+            f'aria-label="View the whole banner photo: {e(label)}"><span class="zoom">⤢ View whole photo</span></button>')
+
 total = sum(len(photos(p)) for t in TOPICS for p in t['pages'])
 cards = ''.join(card(f"{t['id']}/", t['title'], t['hero'] or first_photo(t['pages'][0]),
                      f"{len(t['pages'])} sections · {sum(len(photos(p)) for p in t['pages'])} photos", '') for t in TOPICS)
@@ -156,6 +164,7 @@ posters = ''.join(
     for i, f in enumerate(home['images'][1:]))
 body = f"""
 <section class="hero" style="background-image:url('images/{home['hero']}')">
+  {hero_button(home['hero'], '', SITE_NAME)}
   <div class="wrap"><h1>{TAGLINE}</h1>
   <p>Photos, newspaper clippings and films from the early days of Searchmont, Ontario.</p></div>
 </section>
@@ -180,7 +189,7 @@ for t in TOPICS:
     hero = t['hero'] or first_photo(t['pages'][0])
     cards = ''.join(card(f"{p['id']}/", p['title'], first_photo(p), count_label(p), '../') for p in t['pages'])
     body = f"""
-<section class="hero" style="background-image:url('../images/{hero}')"><div class="wrap"><h1>{e(t['title'])}</h1></div></section>
+<section class="hero" style="background-image:url('../images/{hero}')">{hero_button(hero, '../', t['title'])}<div class="wrap"><h1>{e(t['title'])}</h1></div></section>
 <div class="wrap section">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span>{e(t['title'])}</nav>
   {''.join(f'<p class="lead">{e(x)}</p>' for x in t['intro'])}
