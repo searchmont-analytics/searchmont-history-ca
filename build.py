@@ -283,9 +283,8 @@ open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(
     '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Searchmont History</title>'
     '<body style="font:18px system-ui;padding:40px;background:#f6f1e7;color:#2a241d"><h1>Page not found</h1>'
     f'<p><a href="{BASE_URL}">Go to the Searchmont History home page</a></p></body>')
-today = datetime.date.today().isoformat()
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{BASE_URL}{u + "/" if u else ""}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    ''.join(f'  <url><loc>{BASE_URL}{u + "/" if u else ""}</loc></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n')
 print(f'Built {len(urls)} pages, {len(search_index)} searchable stories.')
