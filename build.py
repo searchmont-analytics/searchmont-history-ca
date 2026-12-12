@@ -127,6 +127,18 @@ def card(href, title, img, meta, rel):
             f'<div class="meta">{e(meta)}</div></div></a>')
 
 
+def feature_links(links, rel):
+    """Highlighted links to related sites (e.g. the Whitman Dam 3D model). Set "links" on home, a topic or a section."""
+    out = []
+    for k in links or []:
+        img = f'<img src="{rel}images/{k["image"]}" alt="" loading="lazy">' if k.get('image') else ''
+        out.append(f'<a class="feature-link" href="{e(k["url"])}" target="_blank" rel="noopener">{img}'
+                   f'<span class="fl-body"><span class="fl-kicker">{e(k.get("kicker", "Explore"))}</span>'
+                   f'<span class="fl-title">{e(k["title"])}</span><span class="fl-text">{e(k.get("text", ""))}</span>'
+                   f'<span class="fl-go">{e(k.get("button", "Open"))} ↗</span></span></a>')
+    return ''.join(out)
+
+
 def write(path, content):
     full = os.path.join(ROOT, path, 'index.html') if path else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -152,6 +164,7 @@ body = f"""
   <p class="lead">Choose a topic to see its photos. Click or tap any photo to view it full screen, then use the arrows (or swipe) to move between photos. Use the search box to find a name, place or year.</p>
   <div class="grid" style="margin-top:20px">{cards}</div>
   <p class="meta" style="color:var(--muted);margin-top:24px">{total} photos in the collection.</p>
+  {feature_links(home.get('links'), '')}
 </div>
 <div class="wrap section events">
   <img class="logo" src="images/{home['images'][0]}" alt="Searchmont Historical Society logo" width="300" height="200">
@@ -171,6 +184,7 @@ for t in TOPICS:
 <div class="wrap section">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span>{e(t['title'])}</nav>
   {''.join(f'<p class="lead">{e(x)}</p>' for x in t['intro'])}
+  {feature_links(t.get('links'), '../')}
   <div class="grid" style="margin-top:22px">{cards}</div>
 </div>"""
     write(t['id'], layout('../', t['id'], t['title'],
@@ -231,6 +245,7 @@ for t in TOPICS:
   <h1>{e(p['heading'] or p['title'])}</h1>
   {''.join(f'<p class="lead">{e(x)}</p>' for x in p['intro'])}
   <nav class="chips" aria-label="{e(t['title'])} sections">{chips}</nav>
+  {feature_links(p.get('links'), rel)}
   {stories}
   <div class="pager">
     {f'<a href="../{prev["id"]}/">‹ {e(prev["title"])}</a>' if prev else f'<a href="../">‹ {e(t["title"])}</a>'}

@@ -1369,6 +1369,16 @@
         }
        ]
       }
+     ],
+     "links": [
+      {
+       "kicker": "Interactive 3D model",
+       "title": "Whitman Dam in 3D",
+       "text": "Explore a reconstruction of Whitman Dam on the Goulais River as it was in the 1920s–1930s. Walk the site, compare it with today, and stand where the old photographers stood.",
+       "url": "https://searchmont-analytics.github.io/whitman-dam-model/",
+       "image": "whitman-dam-3d.jpg",
+       "button": "Open the 3D model"
+      }
      ]
     },
     {
@@ -1401,6 +1411,16 @@
        ]
       }
      ]
+    }
+   ],
+   "links": [
+    {
+     "kicker": "Interactive 3D model",
+     "title": "Whitman Dam in 3D",
+     "text": "Explore a reconstruction of Whitman Dam on the Goulais River as it was in the 1920s–1930s. Walk the site, compare it with today, and stand where the old photographers stood.",
+     "url": "https://searchmont-analytics.github.io/whitman-dam-model/",
+     "image": "whitman-dam-3d.jpg",
+     "button": "Open the 3D model"
     }
    ]
   },
@@ -3054,6 +3074,16 @@
    "c82a42_700b6588241f495fb54056e2face38cd.jpg",
    "c82a42_f802feef54c2489b953c81ba5fc1fa2c.jpg",
    "c82a42_c4b4f00426f8465fa8c23f3bad3e81ca.jpg"
+  ],
+  "links": [
+   {
+    "kicker": "Interactive 3D model",
+    "title": "Whitman Dam in 3D",
+    "text": "Explore a reconstruction of Whitman Dam on the Goulais River as it was in the 1920s–1930s. Walk the site, compare it with today, and stand where the old photographers stood.",
+    "url": "https://searchmont-analytics.github.io/whitman-dam-model/",
+    "image": "whitman-dam-3d.jpg",
+    "button": "Open the 3D model"
+   }
   ]
  }
 }
