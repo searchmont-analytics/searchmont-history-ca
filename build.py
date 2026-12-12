@@ -71,6 +71,9 @@ def layout(rel, path, title, desc, body, image=None, current_topic=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}style.css">
+<link rel="icon" href="{rel}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="{rel}icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
 </head>
 <body data-root="{rel or './'}">
 <a class="skip" href="#main">Skip to content</a>
@@ -152,7 +155,8 @@ def hero_button(img, rel, label):
     """Invisible button over a banner photo, so the whole photo opens in the zoomable viewer."""
     cap = next((s['caption'] for t in TOPICS for p in t['pages'] for s in p['stories']
                 for m in s['media'] if m.get('src') == img), '')
-    return (f'<button class="photo hero-view" data-full="{rel}images/{img}" data-caption="{e(cap)}" '
+    full = 'large' if os.path.exists(os.path.join(ROOT, 'large', img)) else 'images'   # sharper copy, if saved
+    return (f'<button class="photo hero-view" data-full="{rel}{full}/{img}" data-caption="{e(cap)}" '
             f'aria-label="View the whole banner photo: {e(label)}"><span class="zoom">⤢ View whole photo</span></button>')
 
 total = sum(len(photos(p)) for t in TOPICS for p in t['pages'])
@@ -290,6 +294,7 @@ for old, new in OLD_PATHS.items():
 # ---------------- 404, sitemap, robots ----------------
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(
     '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Searchmont History</title>'
+    f'<link rel="icon" href="{BASE_URL}favicon.ico">'
     '<body style="font:18px system-ui;padding:40px;background:#f6f1e7;color:#2a241d"><h1>Page not found</h1>'
     f'<p><a href="{BASE_URL}">Go to the Searchmont History home page</a></p></body>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(

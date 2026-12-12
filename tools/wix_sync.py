@@ -350,6 +350,29 @@ def fill_sizes(data):
                 m['h'], m['w'] = im.shape[:2]
 
 
+def download_large_banners(data, media_jobs):
+    """Banner photos are cropped on the page; keep a bigger copy for the viewer when Wix has one."""
+    import cv2
+    os.makedirs(os.path.join(ROOT, 'large'), exist_ok=True)
+    heroes = {data['home']['hero']} | {t['hero'] for t in data['topics'] if t.get('hero')}
+    for name in heroes:
+        dest = os.path.join(ROOT, 'large', name)
+        if name not in media_jobs or os.path.exists(dest):
+            continue
+        uri, stem = media_jobs[name][0], name.rsplit('.', 1)[0]
+        try:
+            big = get(f'https://static.wixstatic.com/media/{uri}/v1/fit/w_4000,h_4000,q_85/{stem}.jpg', binary=True)
+        except Exception as ex:
+            log(f'  could not download a large copy of {name}: {ex}'); continue
+        open(dest, 'wb').write(big)
+        a, b = cv2.imread(dest), cv2.imread(os.path.join(ROOT, 'images', name))
+        if a is None or b is None or a.shape[0] * a.shape[1] <= 1.05 * b.shape[0] * b.shape[1]:
+            os.remove(dest)   # no bigger than the normal copy
+    for f in os.listdir(os.path.join(ROOT, 'large')):
+        if f not in heroes:
+            os.remove(os.path.join(ROOT, 'large', f))
+
+
 # ---------------------------------------------------------------- OCR
 def add_text(data, old, cache, run_ocr):
     old_text = {m['src']: m['text'] for _, _, m in all_media(old) if m.get('text')}
@@ -465,6 +488,7 @@ def main():
             for s in p['stories']:
                 s['media'] = [m for m in s['media'] if m.get('src') not in failed]
     fill_sizes(data)
+    download_large_banners(data, media_jobs)
     added = add_text(data, old, cache, not args.no_ocr)
 
     changes = summarize(old, data)
